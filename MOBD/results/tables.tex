@@ -1,0 +1,95 @@
+% ---- Table: simulation
+MOBD (proposed) & $0.815\pm0.042$ & $0.721\pm0.091$ & $0.34\pm0.19$ & $0.013\pm0.056$\\
+\quad w/o chaos penalty ($\kappa=0$) & $0.822\pm0.040$ & $0.723\pm0.093$ & $0.40\pm0.22$ & $0.017\pm0.075$\\
+\quad uniform random weights & $0.818\pm0.040$ & $0.724\pm0.083$ & $0.32\pm0.16$ & $0.017\pm0.075$\\
+\quad w/o MOVE & $0.816\pm0.044$ & $0.721\pm0.092$ & $0.34\pm0.18$ & $0.013\pm0.056$\\
+\quad w/o GAT & $0.816\pm0.043$ & $0.724\pm0.091$ & $0.34\pm0.19$ & $0.013\pm0.056$\\
+\quad w/o interactions & $0.734\pm0.070$ & $0.621\pm0.160$ & --- & ---\\
+Lasso-LR & $0.746\pm0.069$ & $0.642\pm0.145$ & $0.90\pm0.12$ & $0.762\pm0.037$\\
+ElasticNet-LR & $0.742\pm0.072$ & $0.627\pm0.173$ & $0.86\pm0.13$ & $0.771\pm0.073$\\
+Random forest & $0.695\pm0.061$ & $0.523\pm0.272$ & --- & ---\\
+SVM (RBF) & $0.637\pm0.128$ & $0.578\pm0.188$ & --- & ---\\
+MLP & $0.602\pm0.068$ & $0.553\pm0.152$ & --- & ---\\
+MOGONET & $0.595\pm0.055$ & $0.517\pm0.206$ & --- & ---\\
+% paired AUC tests vs MOBD (simulation)
+% w/o chaos penalty (kappa=0): diff=-0.007, p=0.019
+% uniform random weights (randomized lasso): diff=-0.003, p=0.18
+% w/o MOVE: diff=-0.001, p=0.5
+% w/o GAT: diff=-0.000, p=0.62
+% w/o interaction terms: diff=+0.081, p=3.8e-06
+% Lasso-LR: diff=+0.069, p=6.3e-05
+% ElasticNet-LR: diff=+0.074, p=1.9e-05
+% Random forest: diff=+0.120, p=3.8e-06
+% SVM (RBF): diff=+0.178, p=1.9e-06
+% MLP: diff=+0.213, p=1.9e-06
+% MOGONET: diff=+0.220, p=1.9e-06
+% interactions: AP attention $0.006\pm0.003$ diffcorr $0.478\pm0.171$ final $0.595\pm0.206$ n_sel 1.90 precision 0.966 TPR 0.360 true pairs in graph 3.65 in candidates 3.40
+% stability: {'jaccard': {'chaos (kappa=0.5)': 0.123, 'no perturbation (kappa=0)': 0.137, 'uniform random (kappa=0.5)': 0.13}, 'TPR': {'chaos (kappa=0.5)': 0.794, 'no perturbation (kappa=0)': 0.843, 'uniform random (kappa=0.5)': 0.799}, 'FDP': {'chaos (kappa=0.5)': 0.76, 'no perturbation (kappa=0)': 0.747, 'uniform random (kappa=0.5)': 0.747}}
+% sensitivity (AUC, int_AP):
+%                              AUC  int_AP
+% param             value                 
+% B                 10       0.802   0.507
+%                   40       0.809   0.540
+% att_keep_quantile 0.0      0.809   0.519
+%                   0.75     0.758   0.000
+% beta_kl           0.5      0.809   0.526
+%                   3.0      0.808   0.519
+% chaos_r           3.7      0.829   0.555
+%                   3.9      0.820   0.559
+% default           default  0.809   0.519
+% heads             2        0.809   0.526
+%                   8        0.808   0.519
+% k_neighbors       16       0.831   0.762
+%                   4        0.788   0.204
+% kappa             0.0      0.825   0.553
+%                   0.25     0.823   0.552
+%                   0.75     0.777   0.457
+% lambda_cross      0.0      0.809   0.526
+%                   1.0      0.809   0.526
+% latent            32       0.810   0.522
+%                   8        0.812   0.527
+% n_interactions    100      0.801   0.503
+%                   25       0.822   0.541
+% ---- Table: ROSMAP
+MOBD (proposed) & $0.847\pm0.053$ & $0.749\pm0.057$ & 0.867\\
+\quad w/o chaos penalty ($\kappa=0$) & $0.841\pm0.053$ & $0.743\pm0.066$ & 0.859\\
+\quad uniform random weights & $0.847\pm0.053$ & $0.749\pm0.059$ & 0.865\\
+\quad w/o MOVE & $0.847\pm0.053$ & $0.749\pm0.059$ & 0.865\\
+\quad w/o GAT & $0.846\pm0.053$ & $0.747\pm0.057$ & 0.867\\
+\quad w/o interactions & $0.857\pm0.055$ & $0.762\pm0.057$ & 0.867\\
+Lasso-LR & $0.814\pm0.044$ & $0.734\pm0.062$ & 0.825\\
+ElasticNet-LR & $0.853\pm0.054$ & $0.756\pm0.062$ & 0.862\\
+Random forest & $0.794\pm0.070$ & $0.716\pm0.059$ & 0.887\\
+SVM (RBF) & $0.867\pm0.049$ & $0.771\pm0.047$ & 0.893\\
+MLP & $0.805\pm0.056$ & $0.728\pm0.048$ & 0.850\\
+MOGONET & $0.789\pm0.057$ & $0.739\pm0.066$ & 0.779\\
+% ROSMAP w/o chaos penalty (kappa=0): diff=+0.005, p=0.16
+% ROSMAP uniform random weights (randomized lasso): diff=-0.001, p=0.54
+% ROSMAP w/o MOVE: diff=-0.000, p=0.97
+% ROSMAP w/o GAT: diff=+0.000, p=0.58
+% ROSMAP w/o interaction terms: diff=-0.011, p=0.027
+% ROSMAP Lasso-LR: diff=+0.032, p=0.0039
+% ROSMAP ElasticNet-LR: diff=-0.007, p=0.13
+% ROSMAP Random forest: diff=+0.052, p=0.002
+% ROSMAP SVM (RBF): diff=-0.021, p=0.002
+% ROSMAP MLP: diff=+0.041, p=0.02
+% ROSMAP MOGONET: diff=+0.058, p=0.002
+% ---- Table: ROSMAP top-15 (feature, coef, sel_freq, p, q)
+%                        feature         type     coef  sel_freq        p        q
+% 0                  hsa-miR-132         main -0.26981      1.00  0.00006  0.03904
+% 1               hsa-miR-129-5p         main -0.21491      1.00  0.00087  0.19519
+% 2            ENSG00000168743.8         main  0.28466      1.00  0.00090  0.19519
+% 3                   cg12981137         main  0.25696      1.00  0.00246  0.40014
+% 4                   cg24192663         main -0.18933      1.00  0.00513  0.50139
+% 5              hsa-miR-146b-5p         main -0.18632      1.00  0.00631  0.50139
+% 6            ENSG00000242349.1         main  0.18260      1.00  0.00664  0.50139
+% 7            ENSG00000267488.1         main -0.14972      1.00  0.00670  0.50139
+% 8                   cg04126866         main -0.19897      1.00  0.00958  0.50139
+% 9            ENSG00000182310.7         main  0.22109      0.95  0.01003  0.50139
+% 10  hsa-miR-151-3p*hsa-miR-335  interaction -0.16156      1.00  0.01063  0.50139
+% 11                  cg27091787         main  0.16131      1.00  0.01066  0.50139
+% 12              hsa-miR-885-5p         main -0.20457      1.00  0.01072  0.50139
+% 13           ENSG00000204219.5         main  0.21083      0.95  0.01108  0.50139
+% 14       cg02293044*cg16708981  interaction  0.15267      1.00  0.01159  0.50139
+% rank of hsa-miR-132 across CV folds: [1, 1, 1, 5, 1, 1, 1, 2, 1, 2] (median 1.0)
+% rank of hsa-miR-129-5p across CV folds: [2, 6, 6, 3, 2, 4, 7, 1, 3, 1] (median 3.0)
